@@ -594,16 +594,12 @@ def build_report_html(datos, imc, clasif_imc, color_imc, tmb, get,
 
 # ── STREAMLIT CONFIG ──────────────────────────────────────────────────────────
 
-st.set_page_config(layout="wide", page_title="NutriPlan", page_icon="🥗")
-
-st.markdown("""
+st.html("""
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
   #MainMenu, footer, header { visibility: hidden; }
   .block-container { padding-top: 2.5rem !important; padding-bottom: 2rem !important; }
   .stApp { background: #f7f6f3; }
-
-  /* SIDEBAR */
   [data-testid="stSidebar"] { background: #111110 !important; border-right: none !important; }
   [data-testid="stSidebar"] p,
   [data-testid="stSidebar"] span,
@@ -611,82 +607,30 @@ st.markdown("""
   [data-testid="stSidebar"] label { color: #c8c5bf !important; }
   [data-testid="stSidebar"] .stTextInput input,
   [data-testid="stSidebar"] .stNumberInput input {
-    background: #1e1e1c !important;
-    border: 1px solid #2e2e2b !important;
-    color: #e8e5df !important;
-    border-radius: 8px !important;
+    background: #1e1e1c !important; border: 1px solid #2e2e2b !important;
+    color: #e8e5df !important; border-radius: 8px !important;
   }
   [data-testid="stSidebar"] .stSelectbox > div > div {
-    background: #1e1e1c !important;
-    border: 1px solid #2e2e2b !important;
-    border-radius: 8px !important;
-    color: #e8e5df !important;
+    background: #1e1e1c !important; border: 1px solid #2e2e2b !important;
+    border-radius: 8px !important; color: #e8e5df !important;
   }
   [data-testid="stSidebar"] .stMultiSelect > div {
-    background: #1e1e1c !important;
-    border: 1px solid #2e2e2b !important;
-    border-radius: 8px !important;
+    background: #1e1e1c !important; border: 1px solid #2e2e2b !important; border-radius: 8px !important;
   }
   [data-testid="stSidebar"] label {
-    font-size: 0.7rem !important;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #6b6860 !important;
+    font-size: 0.7rem !important; text-transform: uppercase;
+    letter-spacing: 0.8px; color: #6b6860 !important;
   }
-
-  .sidebar-brand {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.6rem;
-    color: #ffffff !important;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #2e2e2b;
-    margin-bottom: 4px;
-  }
+  .sidebar-brand { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: #ffffff !important; padding-bottom: 20px; border-bottom: 1px solid #2e2e2b; margin-bottom: 4px; }
   .sidebar-brand em { font-style: italic; color: #7ab872 !important; }
-  .sidebar-section {
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: #4a4a47 !important;
-    margin: 18px 0 6px 0;
-    font-weight: 600;
-  }
-
-  /* BUTTON */
-  .stButton > button {
-    background: #2d5a27 !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 9px !important;
-    padding: 13px 20px !important;
-    font-family: 'DM Sans', sans-serif !important;
-    font-size: 0.85rem !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.4px !important;
-    width: 100% !important;
-    margin-top: 6px !important;
-  }
+  .sidebar-section { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1.5px; color: #4a4a47 !important; margin: 18px 0 6px 0; font-weight: 600; }
+  .stButton > button { background: #2d5a27 !important; color: white !important; border: none !important; border-radius: 9px !important; padding: 13px 20px !important; font-family: 'DM Sans', sans-serif !important; font-size: 0.85rem !important; font-weight: 500 !important; letter-spacing: 0.4px !important; width: 100% !important; margin-top: 6px !important; }
   .stButton > button:hover { opacity: 0.88 !important; }
-
-  /* HERO */
-  .main-hero {
-    font-family: 'DM Serif Display', serif;
-    font-size: 3.2rem;
-    color: #1a1a18;
-    line-height: 1.1;
-    margin-bottom: 10px;
-    letter-spacing: -0.5px;
-  }
+  .main-hero { font-family: 'DM Serif Display', serif; font-size: 3.2rem; color: #1a1a18; line-height: 1.1; margin-bottom: 10px; letter-spacing: -0.5px; }
   .main-hero em { font-style: italic; color: #2d5a27; }
-  .main-sub {
-    font-size: 0.88rem;
-    color: #6b6860;
-    margin-bottom: 36px;
-    font-weight: 300;
-    font-family: 'DM Sans', sans-serif;
-  }
+  .main-sub { font-size: 0.88rem; color: #6b6860; margin-bottom: 36px; font-weight: 300; font-family: 'DM Sans', sans-serif; }
 </style>
-""", unsafe_allow_html=True)
+""")
 
 # ── SIDEBAR UI ────────────────────────────────────────────────────────────────
 
